@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestione Materiali Scolastici</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-container">
+        <nav id="main-nav">
+            <h2>Menu</h2>
+            <ul id="main-nav-list">
+                <li id="user-view-btn" class="active">🗓️ Vista Utente</li>
+                <li id="admin-view-btn">⚙️ Admin</li>
+            </ul>
+        </nav>
+
+        <main id="main-content">
+            <header>
+                <h1>Gestione Materiali Scolastici</h1>
+            </header>
+
+            <div id="user-view">
+                <div class="module-container">
+                    <div id="user-view-header">
+                        <div class="view-toggle">
+                            <button id="daily-view-btn" class="view-btn active">Vista Giornaliera</button>
+                            <button id="weekly-view-btn" class="view-btn">Vista Settimanale</button>
+                        </div>
+                        <button id="print-btn">STAMPA</button>
+                    </div>
+
+                    <div id="daily-view-content">
+                        <div id="supplies-header">
+                            <h2>Materiale da portare</h2>
+                            <div id="supplies-nav-buttons">
+                                <button id="prev-day-btn">&lt; Giorno Prec.</button>
+                                <span id="current-day-display"></span>
+                                <button id="next-day-btn">Giorno Succ. &gt;</button>
+                            </div>
+                        </div>
+                        <div id="supplies-display-area"></div>
+                    </div>
+
+                    <div id="weekly-view-content" class="hidden">
+                        <h2>Orario Settimanale e Materiali</h2>
+                        <div id="weekly-schedule-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="admin-view" class="hidden">
+                <div class="module-container">
+                    <div class="admin-header">
+                        <h2>Pannello Amministratore</h2>
+                        <div class="file-actions">
+                            <button id="export-data-btn">Salva su File</button>
+                            <label for="import-file-input" class="button-like-label">Carica da File</label>
+                            <input type="file" id="import-file-input" class="hidden">
+                        </div>
+                    </div>
+                    <div class="admin-layout">
+                        <div id="admin-subjects-list-container">
+                            <h3>Le tue Materie</h3>
+                            <ul id="admin-subjects-list"></ul>
+                            <button id="add-new-subject-btn">+ Aggiungi Materia</button>
+                        </div>
+                        <div id="admin-subject-editor" class="hidden">
+                            <h3 id="editor-title">Modifica Materia</h3>
+                            <input type="text" id="subject-name-input" placeholder="Nome della materia">
+                            
+                            <h4 class="section-title">1. Giorni di lezione</h4>
+                            <div id="subject-days-checkboxes"></div>
+                            <button id="save-days-btn">Salva Giorni e Nome</button>
+
+                            <h4 class="section-title">2. Materiali richiesti</h4>
+                            <div id="materials-list"></div>
+                            <div class="add-material-form">
+                                <input type="text" id="new-material-name" placeholder="Nome materiale">
+                                <input type="text" id="new-material-image" placeholder="URL immagine (opzionale)">
+                                <button id="add-material-btn">Aggiungi</button>
+                            </div>
+
+                            <h4 class="section-title">3. Pianificazione Materiali</h4>
+                            <div id="admin-schedule-grid-container"></div>
+                            <button id="save-schedule-btn" class="no-print">Salva Pianificazione</button>
+                            
+                            <div class="editor-actions">
+                                <button id="delete-subject-btn" class="danger">Elimina Materia</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
